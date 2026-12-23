@@ -15,7 +15,8 @@ public class Patch
         var mode = uiInv.currentTab.mode;
 		WindowMenu menuBottom = uiInv.window.menuBottom;
 
-        if (mode == UIInventory.Mode.Buy)
+        // The machine god statue (InvOwnerChoose) also uses Mode.Buy, but it lets the player choose only one item.
+        if (mode == UIInventory.Mode.Buy && uiInv.owner is not InvOwnerChoose)
         {
             // UIInventory.Update() clicks buttonTakeAll when the "get all" key is pressed.
             uiInv.buttonTakeAll = menuBottom.AddButton($"Buy All ({EInput.keys.getAll.key.ToString().ToLower()})", delegate
