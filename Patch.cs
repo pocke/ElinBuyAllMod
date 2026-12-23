@@ -17,7 +17,8 @@ public class Patch
 
         if (mode == UIInventory.Mode.Buy)
         {
-            menuBottom.AddButton("Buy All", delegate
+            // UIInventory.Update() clicks buttonTakeAll when the "get all" key is pressed.
+            uiInv.buttonTakeAll = menuBottom.AddButton($"Buy All ({EInput.keys.getAll.key.ToString().ToLower()})", delegate
             {
                 foreach (var pair in uiInv.list.buttons)
                 {
